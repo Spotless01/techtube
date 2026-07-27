@@ -25,49 +25,55 @@
   ======================================================= -->
   <header class="header">
 
-    <!-- Mobile Menu Toggle -->
-    <button class="menu-toggle" id="menuToggle" aria-label="Open Menu">☰</button>
+  <!-- Mobile Menu -->
+  <button class="menu-toggle" id="menuToggle" aria-label="Open Menu">
+    ☰
+  </button>
 
-    <!-- Logo -->
-    <div class="logo">
-      <span class="logo-tech">Tech</span>
-      <span class="logo-tube">Tube</span>
-    </div>
+  <!-- Logo -->
+  <a href="index.html" class="logo">
+    <span class="logo-tech">Tech</span>
+    <span class="logo-tube">Tube</span>
+  </a>
 
-    <!-- ================= SEARCH ================= -->
-    <div class="search-bar">
-      <div class="search-wrapper">
+  <!-- Right Actions -->
+  <div class="header-actions">
 
-        <input 
-          type="text" 
-          id="searchInput" 
-          placeholder="Search tech videos..."
-          autocomplete="off"
-        >
+    <!-- Search -->
+    <button id="searchToggle" class="header-icon" aria-label="Search">
+      🔍
+    </button>
 
-        <button id="searchBtn">🔍</button>
-
-        <!-- Suggestions Dropdown -->
-        <div class="suggestions-box" id="suggestionsBox"></div>
-
+    <!-- Profile -->
+    <div class="profile-container">
+      <div class="profile" id="profileToggle">
+        <img src="images/profile.jpg" alt="User profile">
       </div>
     </div>
 
-    <!-- ================= RIGHT ACTIONS ================= -->
-    <div class="header-actions">
+  </div>
 
-      <!-- Partner CTA -->
-      <button class="brand-btn">Partner With Us</button>
+</header>
 
-      <!-- Profile -->
-      <div class="profile-container">
-        <div class="profile" id="profileToggle">
-          <img src="images/profile.jpg" alt="User profile">
-        </div>
-      </div>
+<!-- Mobile Search Bar -->
+<div class="mobile-search" id="mobileSearch">
 
-    </div>
-  </header>
+  <button id="closeSearch">←</button>
+
+  <input
+    type="text"
+    id="searchInput"
+    placeholder="Search TechTube..."
+    autocomplete="off">
+
+  <button id="searchBtn">Search</button>
+
+  <div
+    class="suggestions-box"
+    id="suggestionsBox">
+  </div>
+
+</div>
   <!-- END HEADER -->
 
 
@@ -81,6 +87,11 @@
       <li class="category" data-category="AI">AI</li>
       <li class="category" data-category="Cybersecurity">Cybersecurity</li>
       <li class="category" data-category="Programming">Programming</li>
+      <hr>
+      <a href="partner.html" class="watch-category">
+          🤝 Partner With Us
+      </a>
+      
     </ul>
 
   </aside>
@@ -144,7 +155,7 @@
       <!-- Empty State (when no results) -->
       <div class="empty-state" id="emptyState" style="display:none;">
         <h3>No videos found 😕</h3>
-        <p>Try searching for "AI", "Programming", or "Cybersecurity"</p>
+        <p>Try searching for anything related to "AI", "Tech", "Programming", "Cybersecurity" etc.</p>
       </div>
 
     </section>

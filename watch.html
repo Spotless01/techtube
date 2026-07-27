@@ -22,36 +22,50 @@
   ====================================================== -->
   <header class="header">
 
-    <!-- Hamburger Menu -->
-    <button id="menuToggle" class="hamburger">☰</button>
+    <!-- Mobile Menu -->
+    <button class="menu-toggle" id="menuToggle" aria-label="Open Menu">
+        ☰
+    </button>
 
     <!-- Logo -->
-    <div class="logo">
-      <span class="logo-tech">Tech</span>
-      <span class="logo-tube">Tube</span>
-    </div>
+    <a href="index.html" class="logo">
+        <span class="logo-tech">Tech</span>
+        <span class="logo-tube">Tube</span>
+    </a>
 
-    <!-- Search -->
-    <div class="search-bar">
-      <input type="text" id="searchInput" placeholder="Search tech videos...">
-      <button id="searchBtn">🔍</button>
-    </div>
-
-    <!-- Right Side Actions -->
+    <!-- Right Side -->
     <div class="header-actions">
 
-      <!-- Partner Button -->
-      <button class="brand-btn">Partner With Us</button>
+        <!-- Search -->
+        <button id="searchToggle" class="header-icon" aria-label="Search">
+            🔍
+        </button>
 
-      <!-- Profile Avatar -->
-      <div class="profile-container">
-        <div class="profile" id="profileToggle">
-          <img src="images/profile.jpg" alt="Profile">
+        <!-- Profile -->
+        <div class="profile-container">
+            <div class="profile" id="profileToggle">
+                <img src="images/profile.jpg" alt="Profile">
+            </div>
         </div>
-      </div>
 
     </div>
-  </header>
+
+</header>
+
+<!-- Mobile Search -->
+<div class="mobile-search" id="mobileSearch">
+
+    <button id="closeSearch">←</button>
+
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="Search TechTube..."
+        autocomplete="off">
+
+    <button id="searchBtn">Search</button>
+
+</div>
 
 
 
@@ -65,6 +79,11 @@
       <li class="watch-category" data-category="AI">AI</li>
       <li class="watch-category" data-category="Cybersecurity">Cybersecurity</li>
       <li class="watch-category" data-category="Programming">Programming</li>
+      <hr>
+
+      <a href="partner.html" class="watch-category">
+          🤝 Partner With Us
+      </a>
     </ul>
   </aside>
 

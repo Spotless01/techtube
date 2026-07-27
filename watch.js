@@ -28,6 +28,23 @@ const commentsList = document.getElementById("commentsList");
 const searchInput = document.getElementById("searchInput");
 const searchBtn = document.getElementById("searchBtn");
 
+const searchToggle = document.getElementById("searchToggle");
+const mobileSearch = document.getElementById("mobileSearch");
+const closeSearch = document.getElementById("closeSearch");
+
+if (searchToggle && mobileSearch && closeSearch) {
+
+    searchToggle.addEventListener("click", () => {
+        mobileSearch.classList.add("active");
+        searchInput.focus();
+    });
+
+    closeSearch.addEventListener("click", () => {
+        mobileSearch.classList.remove("active");
+    });
+
+}
+
 if (searchInput && searchBtn) {
 
   function handleSearch() {

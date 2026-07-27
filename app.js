@@ -40,7 +40,22 @@ const heroInfo = document.getElementById("heroInfo");
 
 const trendingRow = document.getElementById("trendingRow");
 
+const searchToggle = document.getElementById("searchToggle");
+const mobileSearch = document.getElementById("mobileSearch");
+const closeSearch = document.getElementById("closeSearch");
 
+if (searchToggle && mobileSearch && closeSearch) {
+
+    searchToggle.addEventListener("click", () => {
+        mobileSearch.classList.add("active");
+        searchInput.focus();
+    });
+
+    closeSearch.addEventListener("click", () => {
+        mobileSearch.classList.remove("active");
+    });
+
+}
 /* =========================================================
    2️⃣ GLOBAL STATE VARIABLES
 ========================================================= */

@@ -722,3 +722,135 @@ VERTICAL VIDEO GRID
   color:#aaa;
   font-size:12px;
 }
+
+
+/*New Header style*/
+.header{
+    position:fixed;
+    top:0;
+    left:0;
+    right:0;
+
+    height:65px;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:0 16px;
+
+    background:#0b0b0b;
+
+    z-index:1000;
+}
+
+.logo{
+    display:flex;
+    flex-direction:column;
+    text-decoration:none;
+    line-height:0.9;
+}
+
+.logo-tech{
+    color:#00bfff;
+    font-size:20px;
+    font-weight:800;
+}
+
+.logo-tube{
+    color:white;
+    font-size:20px;
+    font-weight:800;
+}
+
+.header-actions{
+    display:flex;
+    align-items:center;
+    gap:18px;
+}
+
+.header-icon{
+    border:none;
+    background:none;
+    color:white;
+
+    font-size:22px;
+
+    cursor:pointer;
+}
+
+.menu-toggle{
+    background:none;
+    border:none;
+
+    color:white;
+
+    font-size:24px;
+
+    cursor:pointer;
+}
+
+.profile img{
+    width:36px;
+    height:36px;
+
+    border-radius:50%;
+    object-fit:cover;
+}
+
+.mobile-search{
+
+    position:fixed;
+
+    top:0;
+    left:0;
+    right:0;
+
+    height:65px;
+
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    padding:0 15px;
+
+    background:#111;
+
+    transform:translateY(-100%);
+    transition:.3s;
+
+    z-index:1200;
+}
+
+.mobile-search.active{
+    transform:translateY(0);
+}
+
+.mobile-search input{
+
+    flex:1;
+
+    height:42px;
+
+    border:none;
+
+    border-radius:25px;
+
+    padding:0 18px;
+
+    font-size:15px;
+
+    outline:none;
+}
+
+.mobile-search button{
+
+    background:none;
+    border:none;
+
+    color:white;
+
+    font-size:20px;
+
+    cursor:pointer;
+}
