@@ -1,121 +1,74 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MyTechVid Admin</title>
-
-<link rel="stylesheet" href="admin.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10141c">
+  <title>MyTechVid Studio</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+  <script src="shared.js" defer></script>
+  <script src="admin.js" defer></script>
 </head>
-<body>
+<body class="admin-body">
   <div class="login-screen" id="loginScreen">
-  <div class="login-box">
-    <h2>MyTechVid Admin Login</h2>
-
-    <input type="text" id="adminUsername" placeholder="Username">
-    <input type="password" id="adminPassword" placeholder="Password">
-
-    <button id="loginBtn">Login</button>
-    <p id="loginError"></p>
+    <div class="login-box">
+      <a class="logo" href="index.html"><span class="logo-mark"><span></span></span><span>MyTech<span class="accent">Vid</span></span></a>
+      <div class="login-title"><h1>Welcome to Studio</h1><p>Sign in to manage your video library.</p></div>
+      <form id="loginForm">
+        <label>Username<input id="adminUsername" autocomplete="username" required placeholder="Enter your username"></label>
+        <label>Password<div class="password-wrap"><input id="adminPassword" type="password" autocomplete="current-password" required placeholder="Enter your password"><button id="passwordToggle" type="button" class="text-link">Show</button></div></label>
+        <p id="loginError" class="error" role="alert"></p>
+        <button id="loginBtn" type="submit" class="primary-btn">Sign in</button>
+      </form>
+      <a href="index.html" class="text-link">← Back to MyTechVid</a>
+    </div>
   </div>
-</div>
-
-<div class="admin-container" id="adminDashboard">
-<button id="logoutBtn">Logout</button>
-<h1>🎬 MyTechVid Admin Dashboard</h1>
-
-<div class="stats-grid">
-  <div class="stat-card">
-    <h3 id="totalVideos">0</h3>
-    <p>Total Videos</p>
+  <div class="admin-container" id="adminDashboard" hidden>
+    <header class="studio-header">
+      <a class="logo" href="admin.html"><span class="logo-mark"><span></span></span><span>MyTech<span class="accent">Vid</span> <small>Studio</small></span></a>
+      <div class="studio-header-actions"><a class="secondary-btn" href="index.html">View site ↗</a><button class="secondary-btn" id="logoutBtn">Sign out</button></div>
+    </header>
+    <div class="studio-shell">
+      <aside class="studio-sidebar"><nav aria-label="Studio navigation"><a href="#overview" class="studio-link">Overview</a><a href="#upload" class="studio-link">Upload video</a><a href="#library" class="studio-link">Video library</a></nav></aside>
+      <main class="studio-main" id="overview">
+        <div class="page-intro"><div><h1>Dashboard</h1><p>Manage your content and track how it performs.</p></div><a href="#upload" class="primary-btn">＋ New video</a></div>
+        <div class="stats-grid">
+          <div class="stat-card"><p>Total videos</p><h2 id="totalVideos">—</h2></div>
+          <div class="stat-card"><p>Total views</p><h2 id="totalViews">—</h2></div>
+          <div class="stat-card"><p>Most viewed</p><h2 class="stat-title" id="topVideo">—</h2></div>
+          <div class="stat-card"><p>Latest upload</p><h2 class="stat-title" id="latestUpload">—</h2></div>
+        </div>
+        <section class="studio-panel" id="upload">
+          <div class="section-header"><div><h2 id="editorTitle">Publish a video</h2><p>Upload a file or add a video link.</p></div></div>
+          <form id="videoForm">
+            <div class="form-layout">
+              <div class="form-main">
+                <label>Video title<input id="title" type="text" required maxlength="250" placeholder="Give your video a title"></label>
+                <div class="field-row"><label>Category<select id="category" required><option value="">Select category</option><option>AI and Tech</option><option>Cybersecurity and Programming</option><option>Courses and Programmes</option><option>Others</option></select></label><label>Duration<input id="duration" placeholder="e.g. 12:45" type="text" required></label></div>
+                <label>Description<textarea id="description" rows="5" required placeholder="Describe the video…"></textarea></label>
+                <div class="media-fields">
+                  <label>Video URL<input id="video" type="url" placeholder="https://youtube.com/watch?v=…"></label>
+                  <label class="file-label">Or upload a video file<input type="file" id="videoFile" accept="video/*"></label>
+                </div>
+              </div>
+              <div class="form-side">
+                <div class="thumbnail-preview" id="thumbnailPreview"><span>Thumbnail preview</span></div>
+                <label>Thumbnail URL<input id="thumbnail" type="url" placeholder="https://…"></label>
+                <label class="file-label">Or upload an image<input type="file" id="thumbnailFile" accept="image/*"></label>
+                <label class="checkbox-row"><input type="checkbox" id="featured"><span>Feature on homepage<small>Include in the featured carousel.</small></span></label>
+              </div>
+            </div>
+            <div class="form-footer"><p id="formStatus" role="status" class="muted"></p><button id="cancelEditBtn" type="button" class="secondary-btn" hidden>Cancel edit</button><button type="submit" id="submitBtn" class="primary-btn">Publish video</button></div>
+          </form>
+        </section>
+        <section class="studio-panel library-panel" id="library">
+          <div class="section-header library-heading"><div><h2>Video library</h2><p id="libraryCount" aria-live="polite">Loading…</p></div><div class="library-tools"><input id="adminSearch" type="search" aria-label="Search uploaded videos" placeholder="Search videos"><select id="adminSort" aria-label="Sort uploaded videos"><option value="latest">Latest</option><option value="views">Most viewed</option><option value="title">Title A–Z</option></select></div></div>
+          <p id="libraryStatus" class="muted" role="status"></p>
+          <div id="videoList"></div>
+        </section>
+      </main>
+    </div>
   </div>
-
-  <div class="stat-card">
-    <h3 id="totalViews">0</h3>
-    <p>Total Views</p>
-  </div>
-
-  <div class="stat-card">
-    <h3 id="topVideo">None</h3>
-    <p>Most Viewed</p>
-  </div>
-
-  <div class="stat-card">
-    <h3 id="latestUpload">None</h3>
-    <p>Latest Upload</p>
-  </div>
-</div>
-
-<form id="videoForm">
-
-<input
-type="text"
-id="title"
-placeholder="Video Title"
-required>
-
-<select id="category" required>
-  <option value="">Select Category</option>
-  <option value="AI">AI</option>
-  <option value="Programming">Programming</option>
-  <option value="Cybersecurity">Cybersecurity</option>
-  <option value="Technology">Technology</option>
-  <option value="Startups">Startups</option>
-</select>
-
-<input
-type="text"
-id="duration"
-placeholder="Duration (e.g. 10:35)"
-required>
-
-<input
-type="text"
-id="thumbnail"
-placeholder="Thumbnail URL">
-
-<label>Or Upload Thumbnail Image</label>
-<input type="file" id="thumbnailFile" accept="image/*">
-
-<input
-type="text"
-id="video"
-placeholder="Video URL">
-
-<label>Or Upload Video File</label>
-<input type="file" id="videoFile" accept="video/*">
-
-<textarea
-id="description"
-placeholder="Video Description"
-required>
-</textarea>
-
-<label class="checkbox-row">
-  <input type="checkbox" id="featured">
-  Featured Video
-</label>
-
-<button type="submit" id="submitBtn">
-  Upload Video
-</button>
-
-<button type="button" id="cancelEditBtn" style="display:none;">
-  Cancel Edit
-</button>
-
-</form>
-
-<hr>
-
-<h2>Uploaded Videos</h2>
-
-<div id="videoList"></div>
-
-</div>
-
-<script src="admin.js"></script>
-
 </body>
 </html>

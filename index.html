@@ -1,242 +1,69 @@
 <!DOCTYPE html>
 <html lang="en">
-
-<!-- =======================================================
-     HEAD SECTION (META + TITLE + STYLES)
-======================================================= -->
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MyTechVid</title>
-
-  <!-- Main Styles -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10141c">
+  <title>MyTechVid — Discover technology</title>
   <link rel="stylesheet" href="style.css">
+  
+  <script src="shared.js" defer></script>
 </head>
-
-
-<!-- =======================================================
-     BODY START
-======================================================= -->
-<body>
-
-
-  <!-- =======================================================
-       HEADER (TOP NAVIGATION BAR)
-  ======================================================= -->
-  <header class="header">
-
-  <!-- Mobile Menu -->
-  <button class="menu-toggle" id="menuToggle" aria-label="Open Menu">
-    ☰
-  </button>
-
-  <!-- Logo -->
-  <a href="index.html" class="logo">
-    <span class="logo-tech">MyTech</span>
-    <span class="logo-tube">Vid</span>
-  </a>
-
-  <!-- Right Actions -->
-  <div class="header-actions">
-
-    <!-- Search -->
-    <button id="searchToggle" class="header-icon" aria-label="Search">
-      🔍
-    </button>
-
-    <!-- Profile -->
-    <div class="profile-container">
-      <div class="profile" id="profileToggle">
-        <img src="images/profile.jpg" alt="User profile">
-      </div>
-    </div>
-
-  </div>
-
+<body class="browse-body">
+<a href="#main" class="skip-link">Skip to content</a>
+<header class="header">
+  <div class="header-brand"><button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="sidebar"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><a class="logo" href="index.html" aria-label="MyTechVid home"><span class="logo-mark"><span></span></span><span>MyTech<span class="accent">Vid</span></span></a></div>
+  <form class="search-wrapper" id="searchForm" role="search" action="index.html">
+    <label class="sr-only" for="searchInput">Search videos</label>
+    <input id="searchInput" name="search" type="search" autocomplete="off" placeholder="Search videos, topics and courses">
+    <button class="search-btn" id="searchBtn" type="submit" aria-label="Search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/></svg></button>
+    <div class="suggestions-box" id="suggestionsBox" hidden></div>
+  </form>
+  <button class="creator-btn" id="profileToggle" aria-label="For creators" aria-controls="profilePanel" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg><span>For creators</span></button>
 </header>
-
-<!-- Mobile Search Bar -->
-<div class="mobile-search" id="mobileSearch">
-
-  <button id="closeSearch">←</button>
-
-  <input
-    type="text"
-    id="searchInput"
-    placeholder="Search MyTechVid..."
-    autocomplete="off">
-
-  <button id="searchBtn">Search</button>
-
-  <div
-    class="suggestions-box"
-    id="suggestionsBox">
-  </div>
-
-</div>
-  <!-- END HEADER -->
-
-
-  <!-- =======================================================
-       SIDEBAR (CATEGORY FILTER)
-  ======================================================= -->
-  <aside class="sidebar">
-
-    <ul>
-      <li class="category active" data-category="All">All</li>
-      <li class="category" data-category="AI">AI</li>
-      <li class="category" data-category="Cybersecurity">Cybersecurity</li>
-      <li class="category" data-category="Programming">Programming</li>
-      <hr>
-     
-      
-    </ul>
-
-  </aside>
-  <!-- END SIDEBAR -->
-
-
-  <!-- =======================================================
-       MAIN CONTENT
-  ======================================================= -->
-  <main class="main-content">
-
-
-    <!-- ===================================================
-         HERO (FEATURED CONTENT)
-    =================================================== -->
-    <section class="hero">
-
-      <div class="hero-slides" id="heroSlides"></div>
-      <div class="hero-overlay"></div>
-
-      <div class="hero-content">
-        <h1 id="heroTitle"></h1>
-        <p id="heroDescription"></p>
-
-        <div class="hero-buttons">
-          <button class="play-btn" id="heroWatch">▶ Watch Now</button>
-          <button class="info-btn" id="heroInfo">More Info</button>
-        </div>
-      </div>
-
-    </section>
-    <!-- END HERO -->
-
-
-    <!-- ===================================================
-         TRENDING SECTION (HORIZONTAL SCROLL)
-    =================================================== -->
-    <section class="trending-section">
-
-      <div class="section-header">
-        <h2>🔥 Trending Now</h2>
-      </div>
-
-      <div class="row-scroll" id="trendingRow"></div>
-
-    </section>
-
-
-    <!-- ===================================================
-         RECOMMENDED (VERTICAL FEED)
-    =================================================== -->
-    <section class="all-videos-section">
-
-      <div class="section-header">
-        <h2>Recommended For You</h2>
-      </div>
-
-      <!-- Dynamic Grid -->
-      <div class="video-grid" id="videoGrid"></div>
-
-      <!-- Empty State (when no results) -->
-      <div class="empty-state" id="emptyState" style="display:none;">
-        <h3>No videos found 😕</h3>
-        <p>Try searching for anything related to "AI", "Programming", "Tech", "Cybersecurity" etc.</p>
-      </div>
-
-    </section>
-
-
-    <!-- ===================================================
-         LOADING SKELETON (OPTIONAL)
-    =================================================== -->
-    <section class="loading-section" id="loadingSection" style="display:none;">
-      <div class="skeleton-grid">
-        <div class="skeleton-card"></div>
-        <div class="skeleton-card"></div>
-        <div class="skeleton-card"></div>
-        <div class="skeleton-card"></div>
-      </div>
-    </section>
-
-
-  </main>
-  <!-- END MAIN -->
-
-
-  <!-- =======================================================
-       PROFILE PANEL SYSTEM
-  ======================================================= -->
-
-  <!-- Overlay -->
-  <div class="profile-overlay" id="profileOverlay"></div>
-
-  <!-- Slide Panel -->
-  <div class="profile-panel" id="profilePanel">
-
-    <h3>Upload Your Videos on MyTechVid</h3>
-
-    <p>
-      MyTechVid is a platform for tech creators. If you create content related to
-      AI, Programming, Cybersecurity, Web Development, or it related,
-      you can partner with us and get featured.
-    </p>
-
-    <!-- Steps -->
-    <div class="upload-steps">
-      <h4>How It Works:</h4>
-      <ol>
-        <li>Submit your proposal</li>
-        <li>We review your content</li>
-        <li>Get featured on MyTechVid</li>
-      </ol>
+<aside class="sidebar" id="sidebar"><nav aria-label="Browse videos"><div class="nav-caption">Discover</div><a href="index.html?category=All" class="nav-link category" data-category="All"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10H15v-6H9v6H3z"/></svg><span>Explore</span></a><a href="index.html?category=AI%20and%20Tech" class="nav-link category" data-category="AI and Tech"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 2.7 7.3L22 12l-7.3 2.7L12 22l-2.7-7.3L2 12l7.3-2.7z"/></svg><span>AI and Tech</span></a><a href="index.html?category=Cybersecurity%20and%20Programming" class="nav-link category" data-category="Cybersecurity and Programming"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/></svg><span>Cybersecurity and Programming</span></a><a href="index.html?category=Courses%20and%20Programmes" class="nav-link category" data-category="Courses and Programmes"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5c-3-2-6-2-10-1v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-4-1-7-1-10 1zM12 5v15"/></svg><span>Courses and Programmes</span></a><a href="index.html?category=Others" class="nav-link category" data-category="Others"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Others</span></a></nav><div class="sidebar-foot">MyTechVid <span>© 2026</span></div></aside>
+<div class="nav-overlay" id="sidebarOverlay"></div>
+<main class="main-content" id="main">
+  <section class="page-intro"><div><h1>Discover</h1><p>Explore the world of technology, one video at a time.</p></div><a class="text-link" href="#library">Browse library →</a></section>
+  <div class="browse-categories" aria-label="Filter videos"></div>
+  <div id="catalogStatus" class="notice" role="status">Loading your video library…</div>
+  <section class="hero" id="hero" aria-label="Featured videos" hidden>
+    <div class="hero-slides" id="heroSlides"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-kicker"><span class="status-dot"></span> Featured <span class="hero-topic" id="heroTopic"></span></div>
+      <h2 id="heroTitle"></h2>
+      <p class="hero-description" id="heroDescription"></p>
+      <div class="hero-meta" id="heroMeta"></div>
+      <div class="hero-buttons"><a class="primary-btn" id="heroWatch">▶ &nbsp; Watch now</a><button type="button" class="secondary-btn" id="heroInfo">More info</button></div>
     </div>
-
-    <!-- Form -->
-    <form 
-      action="https://formsubmit.co/miezadelivery@gmail.com" 
-      method="POST"
-      class="proposal-form"
-    >
-
-      <input type="hidden" name="_subject" value="New TechTube Partnership Proposal">
-      <input type="hidden" name="_captcha" value="false">
-
-      <input type="text" name="name" placeholder="Your Name" required>
-      <input type="email" name="email" placeholder="Your Email" required>
-      <input type="text" name="channel" placeholder="Channel/Brand Name" required>
-      <input type="text" name="link" placeholder="Link to Your Videos" required>
-
-      <textarea 
-        name="message" 
-        placeholder="Why should we feature your content?" 
-        required>
-      </textarea>
-
-      <button type="submit">Submit Proposal</button>
-
-    </form>
-
-  </div>
-
-
-  <!-- =======================================================
-       SCRIPTS
-  ======================================================= -->
-  <script src="app.js" defer></script>
-
-
-</body>
-</html>
+    <div class="hero-controls"><button class="icon-btn hero-pause" id="heroPause" aria-label="Pause slideshow" title="Pause slideshow">Ⅱ</button><button class="icon-btn" id="heroPrev" aria-label="Previous featured video">‹</button><div id="heroDots" class="hero-dots"></div><button class="icon-btn" id="heroNext" aria-label="Next featured video">›</button></div>
+  </section>
+  <section id="trendingSection" class="trending-section" hidden>
+    <div class="section-header"><div><h2>Popular right now</h2><p>Most watched on MyTechVid</p></div><div class="row-controls"><button class="icon-btn" id="rowPrev" aria-label="Scroll popular videos left">‹</button><button class="icon-btn" id="rowNext" aria-label="Scroll popular videos right">›</button></div></div>
+    <div class="row-scroll" id="trendingRow"></div>
+  </section>
+  <section class="all-videos-section" id="library">
+    <div class="section-header"><div><h2 id="resultsTitle">All videos</h2><p id="resultsCount" aria-live="polite"></p></div><label class="sort-label">Sort by <select id="sortVideos"><option value="latest">Latest</option><option id="relevanceOption" value="relevance" hidden disabled>Most relevant</option><option value="popular">Most viewed</option><option value="title">Title A–Z</option></select></label></div>
+    <div class="video-grid" id="videoGrid"></div>
+    <div class="empty-state" id="emptyState" hidden><h3>No matching videos</h3><p>Try a different search or category.</p><button class="secondary-btn" id="resetFilters">Clear filters</button></div>
+  </section>
+</main>
+<dialog id="heroDetails" class="details-dialog"><div class="panel-heading"><h2 id="detailsTitle"></h2><button class="icon-btn" id="closeDetails" aria-label="Close details">×</button></div><p id="detailsText"></p><a class="primary-btn" id="detailsWatch">▶ Watch video</a></dialog>
+<div class="profile-overlay" id="profileOverlay"></div>
+<aside class="profile-panel" id="profilePanel" role="dialog" aria-modal="true" aria-labelledby="creatorTitle" inert>
+  <div class="panel-heading"><h2 id="creatorTitle">Become a creator</h2><button class="icon-btn" id="closeProfile" aria-label="Close creator panel"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+  <p>Share your expertise with the MyTechVid community. Submit your channel or videos for our team to review.</p>
+  <form action="https://formsubmit.co/miezadelivery@gmail.com" method="POST" class="proposal-form">
+    <input type="hidden" name="_subject" value="New TechTube Partnership Proposal">
+    <input type="hidden" name="_captcha" value="false">
+    <label>Your name<input name="name" autocomplete="name" required></label>
+    <label>Email address<input name="email" type="email" autocomplete="email" required></label>
+    <label>Channel or brand<input name="channel" required></label>
+    <label>Link to your videos<input name="link" type="url" required placeholder="https://"></label>
+    <label>Tell us about your content<textarea name="message" rows="4" required></textarea></label>
+    <button class="primary-btn" type="submit">Submit proposal <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 7 5 5-5 5M5 12h14"/></svg></button>
+  </form>
+</aside>
+<script src="app.js" defer></script>
+</body></html>

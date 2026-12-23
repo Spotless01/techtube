@@ -1,630 +1,83 @@
-/* ======================================================
-   WATCH.CSS — TECHTUBE
-   Organized & Structured Version
-====================================================== */
-
-
-/* ======================================================
-   1️⃣ GLOBAL RESET & BASE STYLES
-====================================================== */
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: "Segoe UI", system-ui, sans-serif;
-}
-
-body {
-  background: linear-gradient(135deg, #0f0f0f, #121826);
-  color: white;
-  transition: opacity 0.2s ease;
-}
-
-
-/* ======================================================
-   2️⃣ HEADER (TOP NAVIGATION)
-====================================================== */
-
-.header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 15px 25px;
-  background-color: #181818;
-  position: fixed;
-  width: 100%;
-  top: 0;
-  z-index: 1000;
-  height: 70px;
-  overflow: hidden;
-}
-
-.profile-img {
-  width: 35px;
-  height: 35px;
-  border-radius: 50%;
-  object-fit: cover;
-  display: block;
-  flex-shrink: 0;
-}
-
-
-/* ======================================================
-   3️⃣ WATCH PAGE LAYOUT (MAIN STRUCTURE)
-====================================================== */
-
-.watch-page {
-  padding: 100px 60px 60px 60px; /* top offset for fixed header */
-}
-
-.main-video-section {
-  max-width: 1400px;
-  margin: 0 auto;
-}
-
-
-/* ======================================================
-   4️⃣ VIDEO PLAYER SECTION
-====================================================== */
-
-.video-player {
-  width: 100%;
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: 0 30px 80px rgba(0,0,0,0.8);
-}
-
-.video-player video {
-  width: 100%;
-  height: 75vh;
-  object-fit: cover;
-  background: black;
-  aspect-ratio: 16 / 9;
-}
-
-#youtubePlayer {
-  width: 100%;
-  height: 75vh;
-  border: none;
-  border-radius: 16px;
-}
-
-
-/* ======================================================
-   5️⃣ VIDEO INFO (TITLE, STATS, DESCRIPTION)
-====================================================== */
-
-.video-info {
-  margin-top: 25px;
-  max-width: 900px;
-}
-
-.video-info h1 {
-  font-size: 1.8rem;
-  font-weight: 600;
-  margin-bottom: 10px;
-}
-
-.video-stats {
-  color: #aaa;
-  font-size: 0.9rem;
-  margin-bottom: 15px;
-}
-
-.video-description {
-  background: #111;
-  padding: 20px;
-  border-radius: 10px;
-  line-height: 1.7;
-  color: #ddd;
-  font-size: 0.95rem;
-  max-height: 80px;
-  overflow: hidden;
-  cursor: pointer;
-  transition: max-height 0.3s ease;
-}
-
-
-/* ================================
-   RECOMMENDED (VERTICAL LIST)
-================================ */
-.layout{
-  display:flex;
-  gap:30px;
-}
-
-.main-video-section{
-  flex:3;
-}
-
-.recommended-section{
-  flex:1.2;
-}
-
-/* Container */
-.recommended-list{
-  display:flex;
-  flex-direction:column;
-  gap:16px;
-}
-
-/* Each video card */
-.recommended-card{
-  display:flex;
-  gap:12px;
-  align-items:flex-start;
-  cursor:pointer;
-  max-width:100%;
-}
-
-/* FIX: Thumbnail sizing */
-.recommended-thumb{
-  width:160px;
-  height:90px; /* 16:9 ratio */
-  object-fit:cover;
-  border-radius:8px;
-  flex-shrink:0;
-}
-
-/* Text section */
-.recommended-info{
-  flex:1;
-}
-
-/* Title */
-.recommended-info h4{
-  font-size:14px;
-  margin:0 0 5px;
-  line-height:1.3;
-}
-
-/* Meta text */
-.recommended-info p{
-  font-size:12px;
-  color:#aaa;
-  margin:0;
-}
-
-@media (max-width: 900px) {
-  .layout {
-    flex-direction: column;
-  }
-
-  .watch-page {
-    padding: 90px 20px 40px;
-  }
-
-  .video-player video {
-    height: auto;
-  }
-
-  .recommended-section {
-    width: 100%;
-  }
-}
-
-/* ======================================================
-   9️⃣ SIDEBAR NAVIGATION
-====================================================== */
-
-.sidebar {
-  position: fixed;
-  left: -250px;
-  top: 0;
-  width: 250px;
-  height: 100%;
-  background: #121212;
-  padding-top: 80px;
-  transition: 0.3s ease;
-  z-index: 2000;
-}
-
-.sidebar.active {
-  left: 0;
-}
-
-.sidebar-menu {
-  list-style: none;
-  padding: 0 20px;
-}
-
-.sidebar-menu li {
-  padding: 15px 10px;
-  color: #ffffff;
-  cursor: pointer;
-  border-radius: 8px;
-  transition: 0.2s ease;
-}
-
-.sidebar-menu li:hover {
-  background: #1f1f1f;
-}
-
-
-/* ---------- Sidebar Overlay ---------- */
-
-.overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.6);
-  display: none;
-  z-index: 1500;
-}
-
-.overlay.active {
-  display: block;
-}
-
-
-/* ======================================================
-   🔟 UP NEXT OVERLAY (AUTOPLAY SYSTEM)
-====================================================== */
-
-.up-next-overlay {
-  position: absolute;
-  inset: 0;
-  background: rgba(0,0,0,0.85);
-  backdrop-filter: blur(10px);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.4s ease;
-}
-
-.up-next-overlay.active {
-  opacity: 1;
-  pointer-events: all;
-}
-
-.up-next-box {
-  color: white;
-  max-width: 800px;
-  width: 90%;
-}
-
-.up-next-label {
-  font-size: 0.9rem;
-  color: #aaa;
-  margin-bottom: 15px;
-}
-
-.up-next-content {
-  display: flex;
-  gap: 25px;
-  align-items: center;
-}
-
-.up-next-thumb {
-  width: 300px;
-  border-radius: 12px;
-  object-fit: cover;
-  box-shadow: 0 20px 60px rgba(0,0,0,0.7);
-  transition: transform 5s linear;
-}
-
-.up-next-overlay.active .up-next-thumb {
-  transform: scale(1.05);
-}
-
-.up-next-details h3 {
-  margin-bottom: 15px;
-  font-size: 1.4rem;
-}
-
-.countdown {
-  margin-bottom: 20px;
-  font-size: 1.1rem;
-}
-
-.up-next-buttons button {
-  padding: 10px 18px;
-  margin-right: 10px;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  font-weight: 600;
-}
-
-#cancelNext {
-  background: #444;
-  color: white;
-}
-
-#playNow {
-  background: #e50914;
-  color: white;
-}
-
-.video-player {
-  position: relative;
-}
-
-
-/* ================================
-   THUMB CONTAINER
-================================ */
-.thumb-container{
-  position:relative;
-  width:160px;
-  height:90px;
-  flex-shrink:0;
-  border-radius:8px;
-  overflow:hidden;
-}
-
-/* Thumbnail */
-.recommended-thumb{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  display:block;
-}
-
-/* 🎥 Preview video */
-.preview-video{
-  position:absolute;
-  top:0;
-  left:0;
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  opacity:0;
-  transition:opacity .3s ease;
-}
-
-/* Show preview on hover */
-.recommended-card:hover .preview-video{
-  opacity:1;
-}
-
-/* ⏱️ Duration badge */
-.duration-badge{
-  position:absolute;
-  bottom:5px;
-  right:5px;
-  background:rgba(0,0,0,0.8);
-  color:#fff;
-  font-size:11px;
-  padding:2px 6px;
-  border-radius:4px;
-}
-
-.recommended-card:hover .preview-video{
-  opacity:1;
-  transform:scale(1.05);
-}
-
-/* ================================
-   COMMENTS SECTION
-================================ */
-
-.comments-section {
-  margin-top: 35px;
-  background: #111;
-  padding: 25px;
-  border-radius: 14px;
-}
-
-.comments-section h3 {
-  margin-bottom: 18px;
-}
-
-.comment-form {
-  display: grid;
-  gap: 12px;
-  margin-bottom: 25px;
-}
-
-.comment-form input,
-.comment-form textarea {
-  width: 100%;
-  padding: 12px;
-  border: none;
-  border-radius: 8px;
-  background: #252525;
-  color: white;
-  outline: none;
-}
-
-.comment-form textarea {
-  min-height: 90px;
-  resize: vertical;
-}
-
-.comment-form button {
-  width: fit-content;
-  padding: 10px 18px;
-  border: none;
-  border-radius: 8px;
-  background: #00c3ff;
-  color: #000;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.comment-item {
-  background: #1d1d1d;
-  padding: 14px;
-  border-radius: 10px;
-  margin-bottom: 12px;
-}
-
-.comment-item h4 {
-  margin-bottom: 5px;
-  color: #00c3ff;
-}
-
-.comment-item p {
-  color: #ddd;
-  line-height: 1.5;
-}
-
-.comment-date {
-  display: block;
-  margin-top: 8px;
-  color: #888;
-  font-size: 12px;
-}
-
-/* ================================
-   WATCH ACTIONS
-================================ */
-
-.watch-actions {
-  margin: 15px 0 20px;
-}
-
-.watch-actions button {
-  padding: 10px 16px;
-  border: none;
-  border-radius: 25px;
-  background: #252525;
-  color: white;
-  cursor: pointer;
-  font-weight: 600;
-  transition: 0.3s ease;
-}
-
-.watch-actions button:hover {
-  background: #00c3ff;
-  color: #000;
-}
-
-.watch-actions button.liked {
-  background: #00c3ff;
-  color: #000;
-}
-
-/*New Header style*/
-.header{
-    position:fixed;
-    top:0;
-    left:0;
-    right:0;
-
-    height:65px;
-
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-
-    padding:0 16px;
-
-    background:#0b0b0b;
-
-    z-index:1000;
-}
-
-.logo{
+/* Watch page shares the application header, menu, tokens and cards. */
+.watch-page{padding-top:22px}
+.back-link{display:inline-block;margin-bottom:18px}
+.watch-layout{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(250px,1fr);gap:26px;align-items:start}
+.main-video-section,.recommended-section{min-width:0}
+.video-player{position:relative;aspect-ratio:16/9;background:#080b10;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.video-player video,.video-player iframe{border:0;display:block;width:100%;height:100%;object-fit:contain;background:#080b10}
+.video-info{padding:21px 0 0}
+.video-info h1{font-size:clamp(23px,2.6vw,34px);font-weight:750;margin:8px 0 13px}
+.video-info .card-category{font-size:12px}
+.watch-meta-row{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:20px}
+.video-stats{color:var(--muted);font-size:13px}
+.watch-actions{display:flex;gap:8px;flex-wrap:wrap}
+.watch-actions button{min-height:40px;padding:9px 13px}
+.watch-actions svg{width:17px;height:17px}
+.watch-actions .liked{color:var(--accent);border-color:#4b8678;background:#20332f}
+.video-description{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.video-description p{color:#d4dce6;white-space:pre-wrap;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.video-description p.expanded{display:block}
+#descriptionToggle{margin-top:10px}
+#actionStatus{font-size:13px;margin-top:10px}
+.comments-section{margin-top:28px}
+.comment-form{display:grid;gap:13px;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.comment-form .primary-btn{justify-self:end}
+.comment-form input,.comment-form textarea{width:100%}
+#commentStatus{margin-top:10px;font-size:13px}#commentStatus:empty{display:none}.comments-list{margin-top:15px}
+.comment-item{display:flex;gap:12px;border-bottom:1px solid var(--line);padding:16px 0}
+.comment-avatar{display:grid;place-items:center;border-radius:50%;width:36px;height:36px;background:#263f3e;color:var(--accent);font-weight:700;flex:none}
+.comment-main{min-width:0}
+.comment-main h3{font-size:14px;letter-spacing:0}
+.comment-date{font-size:11px;color:var(--muted);margin-left:8px;font-weight:400}
+.comment-main p{font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:6px;color:#d2dbe5}
+.recommended-list{display:grid;gap:12px}
+.recommended-card{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);align-items:start;gap:11px;padding:9px;border-radius:12px}
+.recommended-card .thumb{border-radius:8px}
+.recommended-card .card-info{padding:0}
+.recommended-card .card-title{font-size:13px;min-height:0;-webkit-line-clamp:3}
+.recommended-card .card-category{font-size:10px;margin-bottom:4px}
+.recommended-card .card-meta{font-size:11px;margin-top:5px}
+.preview-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .2s}
+.preview-video.playing{opacity:1}
+.up-next-overlay{position:absolute;inset:0;background:#0e151de8;display:grid;place-items:center;padding:12px;z-index:4;overflow:auto}
+.up-next-box{max-width:460px;width:100%}
+.up-next-content{display:flex;align-items:center;gap:14px;margin:10px 0 16px}
+.up-next-content img{width:42%;aspect-ratio:16/9;object-fit:cover;border-radius:9px}
+.up-next-content h3{font-size:clamp(15px,2vw,22px);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.up-next-buttons{justify-content:end}
+@media(max-width:1200px){.watch-layout{grid-template-columns:minmax(0,1fr);gap:28px}.recommended-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.watch-page{padding-top:16px}.video-player{border-radius:11px}.back-link{margin-bottom:12px}.video-info{padding-top:17px}.video-description{padding:13px}.video-info h1{font-size:24px}.recommended-list{grid-template-columns:1fr}.recommended-card{grid-template-columns:40% 1fr}.comment-form{padding:13px}.up-next-content{margin:4px 0 6px}.up-next-content img{width:34%}.up-next-buttons .primary-btn,.up-next-buttons .secondary-btn{padding:6px 12px;min-height:34px;font-size:12px}}
+
+/* The main page scrolls normally. On wide screens, recommendations have their
+   own scroll region and remain visible alongside the player and discussion. */
+.recommended-list:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:3px;
+  border-radius:12px;
+}
+@media(min-width:1201px) and (min-height:480px){
+  .recommended-section{
+    position:sticky;
+    top:calc(var(--header) + 22px);
     display:flex;
     flex-direction:column;
-    text-decoration:none;
-    line-height:0.9;
-}
-
-.logo-tech{
-    color:#00bfff;
-    font-size:20px;
-    font-weight:800;
-}
-
-.logo-tube{
-    color:white;
-    font-size:20px;
-    font-weight:800;
-}
-
-.header-actions{
-    display:flex;
-    align-items:center;
-    gap:18px;
-}
-
-.header-icon{
-    border:none;
-    background:none;
-    color:white;
-
-    font-size:22px;
-
-    cursor:pointer;
-}
-
-.menu-toggle{
-    background:none;
-    border:none;
-
-    color:white;
-
-    font-size:24px;
-
-    cursor:pointer;
-}
-
-.profile img{
-    width:36px;
-    height:36px;
-
-    border-radius:50%;
-    object-fit:cover;
-}
-
-.mobile-search{
-
-    position:fixed;
-
-    top:0;
-    left:0;
-    right:0;
-
-    height:65px;
-
-    display:flex;
-    align-items:center;
-    gap:12px;
-
-    padding:0 15px;
-
-    background:#111;
-
-    transform:translateY(-100%);
-    transition:.3s;
-
-    z-index:1200;
-}
-
-.mobile-search.active{
-    transform:translateY(0);
-}
-
-.mobile-search input{
-
-    flex:1;
-
-    height:42px;
-
-    border:none;
-
-    border-radius:25px;
-
-    padding:0 18px;
-
-    font-size:15px;
-
-    outline:none;
-}
-
-.mobile-search button{
-
-    background:none;
-    border:none;
-
-    color:white;
-
-    font-size:20px;
-
-    cursor:pointer;
+    max-height:calc(100vh - var(--header) - 44px);
+    max-height:calc(100dvh - var(--header) - 44px);
+  }
+  .recommended-section .section-header{flex:none}
+  .recommended-list{
+    min-height:0;
+    grid-auto-rows:max-content;
+    align-content:start;
+    overflow-y:auto;
+    overflow-x:hidden;
+    overscroll-behavior-y:contain;
+    scrollbar-width:thin;
+    scrollbar-color:#52665f var(--surface);
+    scrollbar-gutter:stable;
+    padding:4px 8px 6px 4px;
+  }
+  .recommended-list .recommended-card:hover,
+  .recommended-list .recommended-card:focus-visible{transform:none}
+  .recommended-list .recommended-card:focus-visible{outline-offset:0}
 }
